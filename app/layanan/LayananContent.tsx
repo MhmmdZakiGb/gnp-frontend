@@ -18,7 +18,6 @@ import { useArmadaUnits } from '@/hooks/use-armada-units';
 import type { HeavyEquipmentUnit } from '@/lib/types/booking';
 
 const categories = ['Semua Tipe', 'Forklift', 'Mobile Crane', 'Excavator'] as const;
-const sources = ['Semua', 'Milik GNP', 'Unit Rekanan'] as const;
 
 export function LayananContent() {
   const { units: armadaUnits } = useArmadaUnits();
@@ -27,21 +26,18 @@ export function LayananContent() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('Semua Tipe');
-  const [activeSource, setActiveSource] = useState<string>('Semua');
   const [detailUnit, setDetailUnit] = useState<HeavyEquipmentUnit | null>(null);
 
   const filteredUnits = armadaUnits.filter((unit) => {
     const matchesCategory =
       activeCategory === 'Semua Tipe' || unit.category === activeCategory;
-    const matchesSource =
-      activeSource === 'Semua' || unit.source === activeSource;
     const q = searchQuery.trim().toLowerCase();
     const matchesSearch =
       !q ||
       unit.name.toLowerCase().includes(q) ||
       unit.category.toLowerCase().includes(q) ||
       String(unit.capacityTon).includes(q);
-    return matchesCategory && matchesSource && matchesSearch;
+    return matchesCategory && matchesSearch;
   });
 
   function chooseUnit(unit: HeavyEquipmentUnit) {
@@ -110,11 +106,10 @@ export function LayananContent() {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                    activeCategory === cat
-                      ? 'bg-[#0f172a] text-white'
-                      : 'border border-[#e8d8c8] bg-[#fff8f4] text-[#534434] hover:border-[#f59e0b]'
-                  }`}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${activeCategory === cat
+                    ? 'bg-[#0f172a] text-white'
+                    : 'border border-[#e8d8c8] bg-[#fff8f4] text-[#534434] hover:border-[#f59e0b]'
+                    }`}
                 >
                   {cat}
                 </button>
@@ -122,27 +117,7 @@ export function LayananContent() {
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#f5e6d7] pt-3.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#534434]">
-                Sumber Unit:
-              </span>
-              {sources.map((src) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setActiveSource(src)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                    activeSource === src
-                      ? 'bg-[#855300] text-white'
-                      : 'bg-[#fff1e5] text-[#534434] hover:bg-[#fbebdd]'
-                  }`}
-                >
-                  {src}
-                </button>
-              ))}
-            </div>
-
+          <div className="mt-4 flex flex-wrap items-center justify-end gap-3 border-t border-[#f5e6d7] pt-3.5">
             <span className="rounded-lg bg-[#fbebdd] px-3 py-1 text-xs font-bold text-[#855300]">
               {filteredUnits.length} Unit Ditampilkan
             </span>
@@ -163,15 +138,6 @@ export function LayananContent() {
                     alt={unit.name}
                     className="aspect-[16/10] w-full object-cover"
                   />
-                  <span
-                    className={`absolute left-3 top-3 rounded-md px-2.5 py-1 text-[10px] font-black uppercase tracking-wider ${
-                      unit.source === 'Milik GNP'
-                        ? 'bg-[#f59e0b] text-[#221a12]'
-                        : 'bg-[#0f172a] text-white'
-                    }`}
-                  >
-                    {unit.source}
-                  </span>
                   <span className="absolute right-3 top-3 rounded-md bg-emerald-500 px-2.5 py-1 text-[10px] font-black text-white shadow-sm">
                     Tersedia
                   </span>
@@ -246,7 +212,7 @@ export function LayananContent() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="inline-block rounded-md bg-[#f59e0b] px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-[#221a12]">
-                  {detailUnit.source} &bull; {detailUnit.category}
+                  {detailUnit.category}
                 </span>
                 <h3 className="mt-2 text-2xl font-black text-[#221a12]">
                   {detailUnit.name}
