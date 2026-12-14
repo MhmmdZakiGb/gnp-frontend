@@ -25,31 +25,28 @@ import { useArmadaUnits } from '@/hooks/use-armada-units';
 
 const stories = [
   {
-    category: 'PERGUDANGAN • KENDAL',
-    title: 'Mobilisasi Forklift 3 & 5 Ton untuk Sentra Industri Pangan Demak',
-    date: '5 Hari Lalu',
-    image:
-      'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=900&q=80',
+    category: 'RENTAL FORKLIFT',
+    title: 'Sewa Forklift di Salatiga',
+    date: 'Artikel GNP',
+    image: '/images/forklift-artikel.jpg',
     summary:
-      'Efisiensi perpindahan palet di warehouse suhu terkontrol. Bagaimana armada forklift GNP mendukung distribusi logistik tanpa downtime.',
+      'Jasa Rental Forklift Salatiga: Solusi Praktis untuk Kebutuhan Angkut Anda Dalam dunia industri dan konstruksi, forklift menjadi salah alat berat yang sering digunakan. Alat ini memiliki peran penting untuk mengangkat dan juga memindahkan beban berat dengan efisien. Namun, tidak semua perusahaan atau proyek membutuhkan forklift secara terus-menerus. Maka dari itu memilih untuk bekerjasama dengan jasa […].',
   },
   {
-    category: 'PROYEK • TUGU SEMARANG',
-    title: 'Erection Baja Proyek Menggunakan Mobile Crane 25 Ton di Kawasan Candi',
-    date: '1 Minggu Lalu',
-    image:
-      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80',
+    category: 'RENTAL FORKLIFT',
+    title: 'Sewa Forklift di Bawen',
+    date: 'Artikel GNP',
+    image: '/images/forklift-artikel.jpg',
     summary:
-      'Kondisi kontur tanah berlereng di kawasan Candi membutuhkan perencanaan outrigger matang. Tim rigging CV GNP menyelesaikan instalasi girder dengan aman.',
+      'Sewa Forklift di Bawen: Solusi Cepat dan Andal untuk Segala Kebutuhan Anda Dalam dunia industri dan konstruksi, forklift menjadi alat berat yang sangat penting. Alat berfungsi sebagai alat bantu mengangkat, memindahkan, dan menumpuk berbagai jenis barang dengan efisien. Namun, membeli forklift bukanlah pilihan yang tepat bagi semua orang. Terlebih lagi jika hanya dibutuhkan dalam jangka […].',
   },
   {
-    category: 'EDUKASI K3 • PANDUAN',
-    title: 'Panduan Memilih Tonase Forklift & Load Center Sesuai Regulasi K3',
-    date: '2 Minggu Lalu',
-    image:
-      'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',
+    category: 'RENTAL FORKLIFT',
+    title: 'Sewa Forklift di Semarang ',
+    date: 'Artikel GNP',
+    image: '/images/forklift-artikel.jpg',
     summary:
-      'Banyak kontraktor mengabaikan pergeseran titik tumpu (load center 500mm vs 600mm). Kenali risiko tipping hazard dan cara menghitung kapasitas aman.',
+      'Rental Forklift Terbaik Semarang : CV Giri Nusa Persada Perusahaan sangat membutuhkan penggunaan forklift sebagai alat bantu angkat untuk membantu kegiatan produksinya. Kecepatan dan efisiensi produksi seringkali menjadi hal dasar menggunakan forklift. Namun, harga unit forklift pada umumnya sangat mahal. Mungkin atas hal itu anda mencari alternatif lain dengan mencari rental forklift terbaik dengan dengan […]',
   },
 ];
 
@@ -322,8 +319,8 @@ export function HomePrototype() {
                     type="button"
                     onClick={() => setQuickLoadTon(ton)}
                     className={`rounded-xl border py-2 text-xs font-bold transition ${quickLoadTon === ton
-                        ? 'border-[#f59e0b] bg-[#f59e0b] text-[#221a12]'
-                        : 'border-[#e8d8c8] bg-[#fff8f4] text-[#534434] hover:border-[#f59e0b]'
+                      ? 'border-[#f59e0b] bg-[#f59e0b] text-[#221a12]'
+                      : 'border-[#e8d8c8] bg-[#fff8f4] text-[#534434] hover:border-[#f59e0b]'
                       }`}
                   >
                     {ton} Ton
@@ -412,8 +409,8 @@ export function HomePrototype() {
                   />
                   <span
                     className={`absolute left-3 top-3 rounded-md px-2.5 py-1 text-[10px] font-black uppercase tracking-wider ${unit.source === 'Milik GNP'
-                        ? 'bg-[#f59e0b] text-[#221a12]'
-                        : 'bg-[#0f172a] text-white'
+                      ? 'bg-[#f59e0b] text-[#221a12]'
+                      : 'bg-[#0f172a] text-white'
                       }`}
                   >
                     {unit.source}
@@ -741,15 +738,15 @@ export function ProfileContent() {
       </section>
 
       {/* Dark CTA Banner */}
-      <section className="bg-[#0f172a] py-14 text-white">
+      <section className="bg-[#181411] py-14 text-[#fffaf5] border-t border-[#2e261f]">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-block rounded-full bg-[#f59e0b]/20 px-3.5 py-1 text-[11px] font-black uppercase tracking-wider text-[#f59e0b]">
+          <span className="inline-block rounded-md border border-[#f59e0b]/30 bg-[#f59e0b]/15 px-3.5 py-1 text-[11px] font-black uppercase tracking-wider text-[#f59e0b]">
             Siap Mengawal Proyek Anda Sejak 1997
           </span>
-          <h2 className="mt-4 text-2xl font-black sm:text-3xl">
+          <h2 className="mt-4 text-2xl font-black sm:text-3xl text-white">
             Siap Berkolaborasi untuk Kelancaran Proyek Industri Anda?
           </h2>
-          <p className="mt-3 text-xs leading-relaxed text-slate-300 sm:text-sm">
+          <p className="mt-3 text-xs leading-relaxed text-[#d6c7b8] sm:text-sm">
             Konsultasikan kebutuhan alat berat, kapasitas beban, dan jadwal proyek
             Anda bersama tim ahli CV Giri Nusa Persada.
           </p>
@@ -758,14 +755,14 @@ export function ProfileContent() {
               href="https://wa.me/6287839788721"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#f59e0b] px-6 py-3 text-xs font-black text-[#221a12] hover:bg-[#d97706] hover:text-white"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#f59e0b] px-6 py-3 text-xs font-black text-[#181411] hover:bg-[#d97706] hover:text-white"
             >
               <Phone className="h-4 w-4" />
               Hubungi Kami: 0878-3978-8721
             </a>
             <Link
               href="/layanan"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-6 py-3 text-xs font-bold text-white hover:border-[#f59e0b]"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#3a3028] bg-[#241e19] px-6 py-3 text-xs font-bold text-white hover:border-[#f59e0b]"
             >
               Lihat Katalog &amp; Ajukan Sewa
             </Link>

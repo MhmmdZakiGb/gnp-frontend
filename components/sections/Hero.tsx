@@ -34,7 +34,7 @@ export function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-12">
           {/* Left: main copy */}
           <div className="lg:col-span-7 text-slate-900">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 animate-fade-up">
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-800">
               <Award className="h-4 w-4 text-amber-600" />
               CV. Giri Nusa Persada &bull; Pool Semarang
             </div>

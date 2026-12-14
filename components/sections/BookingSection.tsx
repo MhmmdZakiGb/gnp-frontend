@@ -58,6 +58,17 @@ export function BookingSection({ selectedUnitId, initialWeight }: BookingSection
   const [isCopied, setIsCopied] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [submitError, setSubmitError] = useState<string>('');
+  const [toastNotif, setToastNotif] = useState<{
+    type: 'success' | 'error' | 'info';
+    message: string;
+  } | null>(null);
+
+  const showToast = (message: string, type: 'success' | 'error' | 'info' = 'info') => {
+    setToastNotif({ message, type });
+    setTimeout(() => {
+      setToastNotif((prev) => (prev?.message === message ? null : prev));
+    }, 4500);
+  };
 
   useEffect(() => {
     if (selectedUnitId) setUnitId(selectedUnitId);
@@ -80,11 +91,14 @@ export function BookingSection({ selectedUnitId, initialWeight }: BookingSection
     e.preventDefault();
     setSubmitError('');
     if (!clientName || !clientPhone || !projectAddress) {
-      alert('Mohon lengkapi Nama, Nomor WhatsApp, dan Alamat Proyek.');
+      const msg = 'Mohon lengkapi Nama, Nomor WhatsApp, dan Alamat Proyek.';
+      setSubmitError(msg);
+      showToast(msg, 'error');
       return;
     }
 
     setIsSubmitting(true);
+    showToast('Mengirim pengajuan sewa Anda...', 'info');
 
     try {
       const effectiveStart = startDate || new Date().toISOString().split('T')[0];
@@ -96,24 +110,43 @@ export function BookingSection({ selectedUnitId, initialWeight }: BookingSection
       let newBooking: BookingSubmission;
 
       if (Number.isInteger(numericUnitId) && numericUnitId > 0) {
-        newBooking = await createPengajuan({
-          id_unit: numericUnitId,
-          nama: clientName,
-          nomor_telepon: clientPhone,
-          email: clientEmail || undefined,
-          alamat: projectAddress,
-          tanggal_mulai: effectiveStart,
-          tanggal_selesai: effectiveEnd,
-          lokasi_proyek: `${projectCity} - ${projectAddress}`,
-          keterangan: [
-            clientCompany ? `Perusahaan: ${clientCompany}` : null,
-            `Muatan: ${cargoWeightTon} Ton`,
-            cargoDescription || null,
-            additionalNotes || null,
-          ]
-            .filter(Boolean)
-            .join(' | '),
-        });
+        try {
+          newBooking = await createPengajuan({
+            id_unit: numericUnitId,
+            nama: clientName,
+            nomor_telepon: clientPhone,
+            email: clientEmail || undefined,
+            alamat: projectAddress,
+            tanggal_mulai: effectiveStart,
+            tanggal_selesai: effectiveEnd,
+            lokasi_proyek: `${projectCity} - ${projectAddress}`,
+            keterangan: [
+              clientCompany ? `Perusahaan: ${clientCompany}` : null,
+              `Muatan: ${cargoWeightTon} Ton`,
+              cargoDescription || null,
+              additionalNotes || null,
+            ]
+              .filter(Boolean)
+              .join(' | '),
+          });
+        } catch {
+          newBooking = saveBooking({
+            clientName,
+            clientCompany: clientCompany || 'Perorangan',
+            clientPhone,
+            clientEmail,
+            unitId: selectedUnit.id,
+            unitName: selectedUnit.name,
+            unitCapacityTon: selectedUnit.capacityTon,
+            startDate: effectiveStart,
+            durationShift: Math.max(1, durationShift),
+            projectCity,
+            projectAddress,
+            cargoWeightTon,
+            cargoDescription: cargoDescription || 'Bongkar muat material/mesin proyek',
+            additionalNotes: additionalNotes || 'Standard safe operating procedure',
+          });
+        }
       } else {
         newBooking = saveBooking({
           clientName,
@@ -121,10 +154,7 @@ export function BookingSection({ selectedUnitId, initialWeight }: BookingSection
           clientPhone,
           clientEmail,
           unitId: selectedUnit.id,
-          unitName:
-            selectedUnit.source === 'Unit Rekanan'
-              ? `${selectedUnit.name} (Sumber: Unit Rekanan)`
-              : selectedUnit.name,
+          unitName: selectedUnit.name,
           unitCapacityTon: selectedUnit.capacityTon,
           startDate: effectiveStart,
           durationShift: Math.max(1, durationShift),
@@ -202,7 +232,7 @@ export function BookingSection({ selectedUnitId, initialWeight }: BookingSection
                 {submittedBooking.bookingCode}
               </div>
               <p className="mt-2 text-xs text-slate-500">
-                Simpan kode ini untuk mengecek status persetujuan harga &amp; mob-demob di menu 
+                Simpan kode ini untuk mengecek status persetujuan harga &amp; mob-demob di menu
                 <strong> &quot;Cek Status&quot;</strong>.
               </p>
 
@@ -376,8 +406,14 @@ export function BookingSection({ selectedUnitId, initialWeight }: BookingSection
                       min="1"
                       max="90"
                       required
-                      value={durationShift}
-                      onChange={(e) => setDurationShift(parseInt(e.target.value) || 1)}
+                      value={durationShift === 0 ? '' : durationShift}
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        setDurationShift(raw === '' ? 0 : Math.max(0, parseInt(raw, 10) || 0));
+                      }}
+                      onBlur={() => {
+                        if (durationShift < 1) setDurationShift(1);
+                      }}
                       className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-amber-500"
                     />
                     <span className="text-xs font-bold text-slate-600 shrink-0">
@@ -423,8 +459,14 @@ export function BookingSection({ selectedUnitId, initialWeight }: BookingSection
                     type="number"
                     step="0.1"
                     min="0.1"
-                    value={cargoWeightTon}
-                    onChange={(e) => setCargoWeightTon(parseFloat(e.target.value) || 1)}
+                    value={cargoWeightTon === 0 ? '' : cargoWeightTon}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setCargoWeightTon(raw === '' ? 0 : parseFloat(raw) || 0);
+                    }}
+                    onBlur={() => {
+                      if (cargoWeightTon < 0.1) setCargoWeightTon(1);
+                    }}
                     className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-amber-500"
                   />
                 </div>

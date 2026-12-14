@@ -124,27 +124,24 @@ export function StatusPortalSection() {
   };
 
   return (
-    <section id="cek-status" className="relative bg-[#0f172a] text-white py-16 lg:py-24 overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute left-1/2 top-0 -translate-x-1/2 w-full max-w-4xl h-72 bg-[#f59e0b]/10 blur-[130px] pointer-events-none" />
-
+    <section id="cek-status" className="relative bg-[#fff1e5]/60 text-[#221a12] py-16 lg:py-20 border-y border-[#e8d8c8]">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#f59e0b]/30 bg-[#f59e0b]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#f59e0b]">
-            <Search className="h-3.5 w-3.5" />
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e8d8c8] bg-white px-4 py-1.5 text-xs font-black uppercase tracking-wider text-[#855300] shadow-sm">
+            <Search className="h-3.5 w-3.5 text-[#d97706]" />
             Portal Mandiri Pelanggan
           </div>
-          <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl text-balance">
-            Cek Status <span className="text-[#f59e0b]">Persetujuan Sewa</span>
+          <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl text-balance text-[#221a12]">
+            Cek Status <span className="text-[#d97706]">Persetujuan Sewa</span>
           </h2>
-          <p className="mt-3 text-sm text-slate-300 sm:text-base leading-relaxed">
-            Pantau proses verifikasi jadwal armada dan penetapan biaya Mob-Demob secara real-time cukup dengan memasukkan <strong>Kode Pengajuan</strong> Anda.
+          <p className="mt-3 text-sm text-[#534434] sm:text-base leading-relaxed">
+            Pantau proses verifikasi jadwal armada dan penetapan biaya Mob-Demob secara real-time cukup dengan memasukkan <strong className="text-[#221a12]">Kode Pengajuan</strong> Anda.
           </p>
 
           {/* Search Box */}
           <form
             onSubmit={(e) => handleSearch(e)}
-            className="mt-8 mx-auto max-w-xl flex flex-col sm:flex-row gap-2.5 rounded-2xl bg-slate-950 p-2.5 border border-slate-800 shadow-2xl"
+            className="mt-8 mx-auto max-w-xl flex flex-col sm:flex-row gap-2.5 rounded-xl bg-white p-2 border border-[#e8d8c8] shadow-sm"
           >
             <div className="relative flex-1">
               <input
@@ -152,49 +149,34 @@ export function StatusPortalSection() {
                 placeholder="Contoh: GNP-2025-88A12"
                 value={searchCode}
                 onChange={(e) => setSearchCode(e.target.value.toUpperCase())}
-                className="w-full rounded-xl bg-transparent px-4 py-3 text-sm font-mono font-bold text-white placeholder-slate-500 focus:outline-none"
+                className="w-full rounded-lg bg-transparent px-4 py-3 text-sm font-mono font-bold text-[#221a12] placeholder-[#855300]/50 focus:outline-none"
               />
             </div>
             <Button
               type="submit"
-              className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-6 gap-2"
+              className="bg-[#f59e0b] hover:bg-[#d97706] text-[#221a12] hover:text-white font-black px-6 gap-2 rounded-lg"
             >
               <Search className="h-4 w-4" />
               Lacak Pengajuan
             </Button>
           </form>
-
-          {/* Quick Demo Test Codes */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
-            <span>Uji coba dengan kode demo:</span>
-            {recentBookings.map((b) => (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => handleSearch(undefined, b.bookingCode)}
-                className="rounded-lg bg-slate-800/90 hover:bg-slate-700 px-2.5 py-1 text-amber-400 font-mono font-bold transition-colors"
-              >
-                {b.bookingCode} ({b.status})
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* Search Results Display */}
         {hasSearched && (
           <div className="mt-12 mx-auto max-w-4xl">
             {searchedBooking ? (
-              <div className="rounded-3xl border border-slate-800 bg-slate-950 p-6 sm:p-8 shadow-2xl animate-fade-in">
+              <div className="rounded-2xl border border-[#e8d8c8] bg-white p-6 sm:p-8 shadow-sm text-[#221a12] animate-fade-in">
                 {/* Result Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#f5e6d7]">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#534434]">
                       Rincian Pengajuan Sewa:
                     </span>
-                    <div className="text-2xl sm:text-3xl font-black text-amber-400 font-mono mt-0.5">
+                    <div className="text-2xl sm:text-3xl font-black text-[#181411] font-mono mt-0.5">
                       {searchedBooking.bookingCode}
                     </div>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-[#534434]">
                       Diajukan pada: {searchedBooking.createdAt}
                     </span>
                   </div>
@@ -202,36 +184,36 @@ export function StatusPortalSection() {
                 </div>
 
                 {/* Status Timeline Bar */}
-                <div className="py-7 border-b border-slate-800">
-                  <h4 className="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-4">
+                <div className="py-7 border-b border-[#f5e6d7]">
+                  <h4 className="text-xs font-extrabold uppercase tracking-widest text-[#534434] mb-4">
                     Tahapan Alur Pengajuan:
                   </h4>
                   <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                    <div className="rounded-xl p-3 bg-emerald-950/60 border border-emerald-500/40 text-emerald-300">
+                    <div className="rounded-xl p-3 bg-emerald-50 border border-emerald-200 text-emerald-800">
                       <div className="font-bold">1. Form Diterima</div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">Data masuk antrean</div>
+                      <div className="text-[10px] text-emerald-700/80 mt-0.5">Data masuk antrean</div>
                     </div>
 
                     <div
                       className={`rounded-xl p-3 border ${searchedBooking.status === 'Diajukan'
-                        ? 'bg-slate-900 border-slate-800 text-slate-500'
-                        : 'bg-blue-950/60 border-blue-500/40 text-blue-300'
+                        ? 'bg-[#fff8f4] border-[#e8d8c8] text-[#855300]/70'
+                        : 'bg-sky-50 border-sky-200 text-sky-800'
                         }`}
                     >
                       <div className="font-bold">2. Cek Jadwal Admin</div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">Verifikasi unit pool</div>
+                      <div className="text-[10px] opacity-80 mt-0.5">Verifikasi unit pool</div>
                     </div>
 
                     <div
                       className={`rounded-xl p-3 border ${searchedBooking.status === 'Disetujui'
-                        ? 'bg-emerald-950/80 border-emerald-500 text-emerald-200'
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
                         : searchedBooking.status === 'Ditolak'
-                          ? 'bg-rose-950/80 border-rose-500 text-rose-200'
-                          : 'bg-slate-900 border-slate-800 text-slate-500'
+                          ? 'bg-rose-50 border-rose-300 text-rose-800'
+                          : 'bg-[#fff8f4] border-[#e8d8c8] text-[#855300]/70'
                         }`}
                     >
                       <div className="font-bold">3. Konfirmasi Manajemen</div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">
+                      <div className="text-[10px] opacity-80 mt-0.5">
                         {searchedBooking.status === 'Disetujui'
                           ? 'Telah Disetujui'
                           : searchedBooking.status === 'Ditolak'
@@ -243,50 +225,50 @@ export function StatusPortalSection() {
                 </div>
 
                 {/* Details Grid */}
-                <div className="py-6 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm border-b border-slate-800">
+                <div className="py-6 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm border-b border-[#f5e6d7]">
                   <div>
-                    <span className="text-xs text-slate-500 uppercase font-semibold">Pemohon</span>
-                    <p className="font-bold text-white mt-0.5">
+                    <span className="text-xs text-[#534434] uppercase font-semibold">Pemohon</span>
+                    <p className="font-bold text-[#181411] mt-0.5">
                       {searchedBooking.clientName} ({searchedBooking.clientCompany})
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-[#534434] mt-0.5">
                       WhatsApp: {searchedBooking.clientPhone}
                     </p>
                   </div>
 
                   <div>
-                    <span className="text-xs text-slate-500 uppercase font-semibold">Unit Alat Berat</span>
-                    <p className="font-bold text-amber-400 mt-0.5">
+                    <span className="text-xs text-[#534434] uppercase font-semibold">Unit Alat Berat</span>
+                    <p className="font-bold text-[#b45309] mt-0.5">
                       {searchedBooking.unitName}
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-[#534434] mt-0.5">
                       Kapasitas: {searchedBooking.unitCapacityTon} Ton &bull; Durasi: {searchedBooking.durationShift} Shift
                     </p>
                   </div>
 
                   <div>
-                    <span className="text-xs text-slate-500 uppercase font-semibold">Lokasi Proyek</span>
-                    <p className="font-bold text-white mt-0.5">
+                    <span className="text-xs text-[#534434] uppercase font-semibold">Lokasi Proyek</span>
+                    <p className="font-bold text-[#181411] mt-0.5">
                       {searchedBooking.projectCity}
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-[#534434] mt-0.5">
                       {searchedBooking.projectAddress}
                     </p>
                   </div>
 
                   <div>
-                    <span className="text-xs text-slate-500 uppercase font-semibold">Rincian Muatan</span>
-                    <p className="font-bold text-white mt-0.5">
+                    <span className="text-xs text-[#534434] uppercase font-semibold">Rincian Muatan</span>
+                    <p className="font-bold text-[#181411] mt-0.5">
                       {searchedBooking.cargoDescription}
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-[#534434] mt-0.5">
                       Estimasi Beban: {searchedBooking.cargoWeightTon || '-'} Ton
                     </p>
                   </div>
 
                   {searchedBooking.additionalNotes && (
-                    <div className="sm:col-span-2 rounded-xl bg-slate-900 p-3.5 text-xs text-slate-300">
-                      <strong className="text-amber-400 block mb-1">
+                    <div className="sm:col-span-2 rounded-xl bg-[#fff8f4] border border-[#e8d8c8] p-3.5 text-xs text-[#534434]">
+                      <strong className="text-[#181411] block mb-1">
                         Keterangan Teknis Tambahan Klien:
                       </strong>
                       {searchedBooking.additionalNotes}
@@ -295,39 +277,41 @@ export function StatusPortalSection() {
                 </div>
 
                 {/* Official Notes from Admin & Owner */}
-                <div className="py-6 space-y-4 border-b border-slate-800">
-                  {searchedBooking.adminNotes && (
-                    <div className="rounded-2xl border border-blue-500/30 bg-blue-950/30 p-4 text-xs">
-                      <span className="font-bold text-blue-400 block mb-1">
-                        Catatan Operasional Admin GNP:
-                      </span>
-                      <p className="text-slate-300">{searchedBooking.adminNotes}</p>
-                    </div>
-                  )}
+                {(searchedBooking.adminNotes || searchedBooking.ownerNotes) && (
+                  <div className="py-6 space-y-4 border-b border-[#f5e6d7]">
+                    {searchedBooking.adminNotes && (
+                      <div className="rounded-xl border border-sky-200 bg-sky-50 p-4 text-xs">
+                        <span className="font-bold text-sky-900 block mb-1">
+                          Catatan Operasional Admin GNP:
+                        </span>
+                        <p className="text-sky-800">{searchedBooking.adminNotes}</p>
+                      </div>
+                    )}
 
-                  {searchedBooking.ownerNotes && (
-                    <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs">
-                      <span className="font-bold text-amber-400 block mb-1">
-                        Persetujuan &amp; Catatan Manajemen GNP:
-                      </span>
-                      <p className="text-slate-200">{searchedBooking.ownerNotes}</p>
-                    </div>
-                  )}
-                </div>
+                    {searchedBooking.ownerNotes && (
+                      <div className="rounded-xl border border-[#e8d8c8] bg-[#fff8eb] p-4 text-xs">
+                        <span className="font-bold text-[#855300] block mb-1">
+                          Persetujuan &amp; Catatan Manajemen GNP:
+                        </span>
+                        <p className="text-[#221a12]">{searchedBooking.ownerNotes}</p>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* Financial Summary */}
                 <div className="mt-6 pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div>
                     <div className="space-y-1 text-xs">
-                      <div className="text-slate-400 flex justify-between gap-4">
+                      <div className="text-[#534434] flex justify-between gap-4">
                         <span>Biaya Dasar Sewa ({searchedBooking.durationShift} Shift):</span>
-                        <span className="font-mono text-white">
+                        <span className="font-mono font-bold text-[#181411]">
                           Rp {searchedBooking.baseRentalCost.toLocaleString('id-ID')}
                         </span>
                       </div>
-                      <div className="text-slate-400 flex justify-between gap-4">
+                      <div className="text-[#534434] flex justify-between gap-4">
                         <span>Biaya Mobilisasi/Demobilisasi (Mob-Demob):</span>
-                        <span className="font-mono text-amber-400 font-bold">
+                        <span className="font-mono text-[#b45309] font-bold">
                           {searchedBooking.mobDemobCost > 0
                             ? `Rp ${searchedBooking.mobDemobCost.toLocaleString('id-ID')}`
                             : searchedBooking.status === 'Disetujui'
@@ -337,7 +321,7 @@ export function StatusPortalSection() {
                       </div>
                     </div>
 
-                    <div className="mt-3 text-xl font-black text-amber-400 font-mono">
+                    <div className="mt-3 text-xl font-black text-[#181411] font-mono">
                       Total: Rp {searchedBooking.finalCost.toLocaleString('id-ID')}
                     </div>
                   </div>

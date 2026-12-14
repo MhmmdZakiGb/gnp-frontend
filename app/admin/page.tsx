@@ -56,6 +56,18 @@ import {
   updateUnitApi,
 } from '@/lib/api';
 import { BookingSubmission, BookingStatus } from '@/lib/types/booking';
+import { LoginScreen } from '@/components/admin/LoginScreen';
+import { AdminSidebar, AdminTabKey } from '@/components/admin/AdminSidebar';
+import { AdminTopbar } from '@/components/admin/AdminTopbar';
+import { OverviewSection } from '@/components/admin/OverviewSection';
+import {
+  CLAY_CARD,
+  CLAY_SOFT,
+  CLAY_PILL_LIGHT,
+  CLAY_PILL_PRIMARY,
+  CLAY_PILL_AMBER,
+  CLAY_INPUT,
+} from '@/components/admin/clay';
 
 type ActiveRole = 'admin' | 'owner';
 type BackendAdminStatus = 'diproses' | 'selesai' | 'dibatalkan';
@@ -178,7 +190,8 @@ export default function AdminDashboardPage() {
   const [mobDemobInput, setMobDemobInput] = useState<number>(750000);
   const [ownerNotesInput, setOwnerNotesInput] = useState<string>('');
 
-  const [activeTab, setActiveTab] = useState<'bookings' | 'calendar' | 'units' | 'customers'>('bookings');
+  const [activeTab, setActiveTab] = useState<AdminTabKey>('overview');
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [notificationMsg, setNotificationMsg] = useState<string>('');
   const [notifType, setNotifType] = useState<'success' | 'error'>('success');
 
@@ -485,132 +498,31 @@ export default function AdminDashboardPage() {
 
   const isOwner = currentRole === 'owner';
 
-  // ── DASHBOARD (Figma dasboard_admin) ──────────────────────────────────────
+  // ── DASHBOARD (Figma Claymorphic) ─────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-[#fff8f4] text-[#221a12] flex flex-col lg:flex-row">
-      {/* ── LEFT SIDEBAR (Desktop) ── */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:justify-between border-r border-[#e8d8c8] bg-white p-5 shrink-0">
-        <div>
-          <div className="pb-5 border-b border-[#f5e6d7]">
-            <img
-              src="/images/logo-gnp.png"
-              alt="CV Giri Nusa Persada"
-              className="h-10 w-auto object-contain"
-            />
-          </div>
-
-          <div className="mt-4 flex items-center justify-between rounded-lg bg-[#fff1e5] px-3 py-2 text-[11px]">
-            <span className="text-[#534434] font-medium">Unit Kerja</span>
-            <span className="font-black text-[#855300]">KALIBANTENG</span>
-          </div>
-
-          <nav className="mt-5 space-y-1.5">
-            {(
-              [
-                {
-                  key: 'bookings',
-                  label: 'Daftar Pengajuan',
-                  icon: <LayoutDashboard className="h-4 w-4" />,
-                  count: bookings.length,
-                },
-                {
-                  key: 'calendar',
-                  label: 'Jadwal & Kalender',
-                  icon: <CalendarIcon className="h-4 w-4" />,
-                  count: null,
-                },
-                {
-                  key: 'units',
-                  label: 'Kelola Armada Alat',
-                  icon: <Truck className="h-4 w-4" />,
-                  count: units.length,
-                },
-                ...(currentRole === 'admin'
-                  ? [
-                      {
-                        key: 'customers' as const,
-                        label: 'Data Pelanggan',
-                        icon: <Users className="h-4 w-4" />,
-                        count: pelangganList.length,
-                      },
-                    ]
-                  : []),
-              ] as const
-            ).map((item) => (
-              <button
-                key={item.key}
-                type="button"
-                onClick={() => setActiveTab(item.key)}
-                className={`w-full flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-xs font-bold transition ${
-                  activeTab === item.key
-                    ? 'bg-[#f59e0b] text-[#221a12] shadow-sm'
-                    : 'text-[#534434] hover:bg-[#fff1e5] hover:text-[#221a12]'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  {item.icon}
-                  {item.label}
-                </span>
-                {item.count !== null && (
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
-                      activeTab === item.key
-                        ? 'bg-[#221a12] text-white'
-                        : 'bg-[#fbebdd] text-[#855300]'
-                    }`}
-                  >
-                    {item.count}
-                  </span>
-                )}
-              </button>
-            ))}
-          </nav>
-        </div>
-
-        <div className="space-y-3">
-          <div className="rounded-xl border border-[#f5e6d7] bg-[#fff1e5] p-3.5 text-[11px]">
-            <p className="font-black text-[#221a12] flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              Depo Kalibanteng Siaga 24 Jam
-            </p>
-            <p className="mt-1 text-[#534434]">Sistem Terhubung &bull; Laravel API</p>
-          </div>
-
-          <Link
-            href="/"
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#e8d8c8] bg-[#fff8f4] py-2.5 text-xs font-bold text-[#534434] hover:border-[#f59e0b] hover:text-[#221a12]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Lihat Website Publik
-          </Link>
-        </div>
-      </aside>
+    <div className="min-h-screen bg-[#f2ede7] text-[#1f1912] lg:pl-72">
+      <AdminSidebar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        currentRole={currentRole}
+        authUser={authUser}
+        bookingsCount={bookings.length}
+        pendingApprovalCount={bookings.filter((b) => b.status === 'Menunggu Approval').length}
+        onLogout={handleLogout}
+        mobileOpen={mobileSidebarOpen}
+        setMobileOpen={setMobileSidebarOpen}
+      />
 
       {/* ── MAIN WORKSPACE ── */}
-      <div className="flex-1 min-w-0">
-        {/* Mobile Header */}
-        <header className="lg:hidden sticky top-0 z-40 border-b border-[#e8d8c8] bg-white px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f59e0b] text-[#221a12]">
-              <Truck className="h-4 w-4" />
-            </span>
-            <span className="text-sm font-black text-[#221a12]">GNP Internal</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Link
-              href="/"
-              className="rounded-lg border border-[#e8d8c8] px-2.5 py-1.5 text-xs font-bold text-[#534434]"
-            >
-              Web
-            </Link>
-            <button
-              onClick={handleLogout}
-              className="rounded-lg bg-[#0f172a] px-3 py-1.5 text-xs font-bold text-white"
-            >
-              Keluar
-            </button>
-          </div>
-        </header>
+      <div className="flex-1 min-w-0 flex flex-col">
+        <AdminTopbar
+          authUser={authUser}
+          currentRole={currentRole}
+          isLoading={isLoadingBookings}
+          onRefresh={refreshData}
+          onLogout={handleLogout}
+          onOpenMobileMenu={() => setMobileSidebarOpen(true)}
+        />
 
         {/* Notification Toast */}
         {notificationMsg && (
@@ -632,7 +544,16 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        <main className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8 space-y-6">
+        <main className="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8 space-y-6">
+          {activeTab === 'overview' && (
+            <OverviewSection
+              bookings={bookings}
+              totalUnits={units.length}
+              currentRole={currentRole}
+              onNavigateTab={setActiveTab}
+              onSelectBooking={(b) => setSelectedBooking(b)}
+            />
+          )}
           {/* Top Context Strip (Figma) */}
           <div className="rounded-2xl border border-[#e8d8c8] bg-[#fff1e5] p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>

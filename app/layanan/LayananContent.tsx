@@ -298,16 +298,16 @@ export function LayananContent() {
       <FAQ />
 
       {/* Bottom Dark CTA Strip */}
-      <section className="bg-[#0f172a] py-12 text-white">
+      <section className="bg-[#181411] py-12 text-[#fffaf5] border-t border-[#2e261f]">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div>
             <span className="text-[11px] font-black uppercase tracking-wider text-[#f59e0b]">
               Fast Response Proyek Industri
             </span>
-            <h2 className="mt-1.5 text-2xl font-black">
+            <h2 className="mt-1.5 text-2xl font-black text-white">
               Butuh Mobilisasi Cepat Hari Ini atau Penyesuaian Kapasitas Khusus?
             </h2>
-            <p className="mt-1.5 max-w-2xl text-xs text-slate-300">
+            <p className="mt-1.5 max-w-2xl text-xs text-[#d6c7b8]">
               Hubungi dispatch logistik CV Giri Nusa Persada langsung. Garansi teknisi
               siaga 24 jam di seluruh Jawa Tengah &amp; DIY.
             </p>

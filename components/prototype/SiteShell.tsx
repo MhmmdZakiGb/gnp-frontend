@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -27,6 +27,23 @@ const links = [
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const [activeHash, setActiveHash] = useState('');
+
+  useEffect(() => {
+    const syncHash = () => setActiveHash(window.location.hash || '');
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, [pathname]);
+
+  const isNavActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    const [basePath, hash] = href.split('#');
+    if (hash) {
+      return pathname === basePath && activeHash === `#${hash}`;
+    }
+    return pathname === basePath && !activeHash;
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#f5e6d7] bg-white/95 backdrop-blur-md">
@@ -46,14 +63,15 @@ export function SiteHeader() {
         {/* Desktop Nav */}
         <div className="hidden items-center gap-1 lg:flex">
           {links.map((link) => {
-            const isActive =
-              link.href === '/'
-                ? pathname === '/'
-                : pathname === link.href;
+            const isActive = isNavActive(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={() => {
+                  const [, hash] = link.href.split('#');
+                  setActiveHash(hash ? `#${hash}` : '');
+                }}
                 className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors whitespace-nowrap ${isActive
                   ? 'bg-[#f59e0b] text-[#221a12] shadow-sm'
                   : 'text-[#534434] hover:bg-[#fff1e5] hover:text-[#221a12]'
@@ -96,15 +114,16 @@ export function SiteHeader() {
         <div className="border-t border-[#f5e6d7] bg-[#fff8f4] px-4 py-4 lg:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {links.map((link) => {
-              const isActive =
-                link.href === '/'
-                  ? pathname === '/'
-                  : pathname === link.href;
+              const isActive = isNavActive(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    const [, hash] = link.href.split('#');
+                    setActiveHash(hash ? `#${hash}` : '');
+                    setMenuOpen(false);
+                  }}
                   className={`rounded-xl px-4 py-3 text-sm font-bold ${isActive
                     ? 'bg-[#f59e0b] text-[#221a12]'
                     : 'text-[#534434] hover:bg-[#fff1e5]'
@@ -287,11 +306,11 @@ export function SiteFooter() {
             </li>
             <li>
               <a
-                href="mailto:info@gnpheavyequipment.com"
+                href="mailto:gnpsemarang@gmail.com"
                 className="inline-flex items-center gap-1.5 text-[#534434] hover:text-[#d97706]"
               >
                 <Mail className="h-3.5 w-3.5 text-[#d97706]" />
-                info@gnpheavyequipment.com
+                gnpsemarang@gmail.com
               </a>
             </li>
           </ul>
