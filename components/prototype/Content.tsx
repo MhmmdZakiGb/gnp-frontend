@@ -407,14 +407,6 @@ export function HomePrototype() {
                     alt={unit.name}
                     className="aspect-[16/10] w-full object-cover"
                   />
-                  <span
-                    className={`absolute left-3 top-3 rounded-md px-2.5 py-1 text-[10px] font-black uppercase tracking-wider ${unit.source === 'Milik GNP'
-                      ? 'bg-[#f59e0b] text-[#221a12]'
-                      : 'bg-[#0f172a] text-white'
-                      }`}
-                  >
-                    {unit.source}
-                  </span>
                   <span className="absolute right-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-[10px] font-black text-[#221a12] shadow-sm">
                     {unit.capacityTon} Ton
                   </span>
