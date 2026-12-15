@@ -111,14 +111,19 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
   return json.data as T;
 }
 
-function getDefaultImage(category: HeavyEquipmentUnit['category']): string {
+function getDefaultImage(
+  category: HeavyEquipmentUnit['category'],
+  capacityTon: number = 0
+): string {
   switch (category) {
     case 'Mobile Crane':
-      return 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80';
+      return '/images/units/mobile-crane.jpg';
     case 'Excavator':
-      return 'https://images.unsplash.com/photo-1580901368919-7738efb0f87e?auto=format&fit=crop&w=900&q=80';
+      return '/images/units/excavator.jpg';
     default:
-      return 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80';
+      return capacityTon >= 10
+        ? '/images/forklift-artikel.jpg'
+        : '/images/units/forklift.jpg';
   }
 }
 
@@ -174,7 +179,7 @@ export function mapUnitFromApi(unit: ApiUnit): HeavyEquipmentUnit {
     capacityTon: Number(unit.kapasitas) || 0,
     source,
     partnerNameInternal: unit.rekanan?.nama_rekanan,
-    image: getDefaultImage(category),
+    image: getDefaultImage(category, Number(unit.kapasitas) || 0),
     specs,
     features: [
       unit.lokasi_unit ? `Lokasi: ${unit.lokasi_unit}` : 'Siap Mobilisasi Jateng & DIY',
