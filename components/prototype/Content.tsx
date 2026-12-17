@@ -162,38 +162,9 @@ export function HomePrototype() {
             <div className="relative overflow-hidden rounded-2xl border border-[#e8d8c8] bg-[#0f172a] shadow-xl">
               <img
                 src="/images/hero-gnp.jpg"
-                alt="Armada Forklift CV Giri Nusa Persada di Semarang"
-                className="aspect-[4/3] w-full object-cover opacity-90"
+                alt="Armada Forklift & Mobile Crane CV Giri Nusa Persada di Semarang"
+                className="w-full h-auto object-contain"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/90 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#f59e0b]">
-                    Depo Kalibanteng • Semarang
-                  </p>
-                  <p className="text-sm font-black text-white">
-                    Armada Terawat &amp; Siap Kirim
-                  </p>
-                </div>
-                <span className="rounded-lg bg-[#f59e0b] px-2.5 py-1 text-[11px] font-black text-[#221a12]">
-                  24/7 Unit Ready
-                </span>
-              </div>
-            </div>
-
-            {/* Overlapping Quick Stat Card */}
-            <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-[#e8d8c8] bg-white p-4 shadow-lg sm:-mt-6 sm:ml-4 sm:mr-8 relative z-10">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fff1e5] text-[#d97706]">
-                <Award className="h-6 w-6" />
-              </div>
-              <div>
-                <p className="text-xl font-black leading-none text-[#221a12]">
-                  2,850+
-                </p>
-                <p className="mt-1 text-xs font-medium text-[#534434]">
-                  Proyek Selesai Dikerjakan Se-Jawa Tengah &amp; DIY
-                </p>
-              </div>
             </div>
           </div>
         </div>
