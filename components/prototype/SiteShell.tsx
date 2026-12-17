@@ -30,10 +30,18 @@ export function SiteHeader() {
   const [activeHash, setActiveHash] = useState('');
 
   useEffect(() => {
-    const syncHash = () => setActiveHash(window.location.hash || '');
+    const syncHash = () => {
+      if (window.location.hash) {
+        setActiveHash(window.location.hash);
+      }
+    };
     syncHash();
     window.addEventListener('hashchange', syncHash);
-    return () => window.removeEventListener('hashchange', syncHash);
+    window.addEventListener('popstate', syncHash);
+    return () => {
+      window.removeEventListener('hashchange', syncHash);
+      window.removeEventListener('popstate', syncHash);
+    };
   }, [pathname]);
 
   const isNavActive = (href: string) => {
