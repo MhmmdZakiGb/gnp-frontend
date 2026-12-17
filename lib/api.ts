@@ -121,9 +121,7 @@ function getDefaultImage(
     case 'Excavator':
       return '/images/units/excavator.jpg';
     default:
-      return capacityTon >= 10
-        ? '/images/forklift-artikel.jpg'
-        : '/images/units/forklift.jpg';
+      return '/images/units/forklift.jpg';
   }
 }
 
