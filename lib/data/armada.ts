@@ -68,7 +68,7 @@ export const ARMADA_UNITS: HeavyEquipmentUnit[] = [
     category: 'Forklift',
     capacityTon: 10.0,
     source: 'Milik GNP',
-    image: '/images/units/forklift.jpg',
+    image: '/images/forklift-artikel.jpg',
     specs: ['Mast 6 Meter High Capacity', 'Turbocharged Industrial Engine', 'Pneumatic Heavy Duty'],
     features: ['Include Operator Senior', 'Include BBM & Sparepart', 'Siap Proyek Skala Besar'],
     isAvailable: true,
