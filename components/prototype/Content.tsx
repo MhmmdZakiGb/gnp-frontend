@@ -161,7 +161,7 @@ export function HomePrototype() {
           <div className="relative lg:col-span-5">
             <div className="relative overflow-hidden rounded-2xl border border-[#e8d8c8] bg-[#0f172a] shadow-xl">
               <img
-                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85"
+                src="/images/hero-gnp.jpg"
                 alt="Armada Forklift CV Giri Nusa Persada di Semarang"
                 className="aspect-[4/3] w-full object-cover opacity-90"
               />
@@ -627,7 +627,7 @@ export function ProfileContent() {
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#e8d8c8] shadow-md">
               <img
-                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85"
+                src="/images/hero-gnp.jpg"
                 alt="Operasional Armada CV Giri Nusa Persada"
                 className="aspect-[4/3] w-full object-cover"
               />
